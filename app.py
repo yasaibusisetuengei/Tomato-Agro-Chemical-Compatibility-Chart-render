@@ -25,7 +25,8 @@ def check_password():
         st.title("🍅 トマト農薬混用事例検索アプリ - ログイン")
         st.warning("このアプリを利用するにはパスワードが必要です。")
         
-        default_password = st.secrets.get("password", "tomato123")
+        # 変更後（Renderの環境変数 APP_PASSWORD を参照し、未設定なら tomato123 を使う）
+        default_password = os.environ.get("APP_PASSWORD", "tomato123")
         password = st.text_input("パスワードを入力してください", type="password")
         
         if st.button("ログイン"):
